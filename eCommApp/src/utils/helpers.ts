@@ -13,5 +13,6 @@ export const calculateTotal = (items: Array<{ price: number; quantity: number }>
 
 export const validateEmail = (email: string): boolean => {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-  return emailRegex.test(email)
+  // Check basic format and reject consecutive dots
+  return emailRegex.test(email) && !email.includes('..')
 }
